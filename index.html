@@ -1,136 +1,192 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-sponsor-unit="yuan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>赞助名单 · BossPractice</title>
+<title>训练营支持榜 · BossPractice</title>
 <style>
-  body {
-    color: #f1e9da;
-    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  :root {
+    color-scheme: dark;
+    --base: #101010;
+    --surface: #191919;
+    --border: #353535;
+    --line: #2d2d2d;
+    --text: #ebebeb;
+    --muted: #b5b5b5;
+    --accent: #48d37b;
+    --positive: #9eeaaf;
+    background: #090909;
+    color: var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   }
-  h1 {
-    margin-top: 6px;
-    margin-bottom: 17px;
-    color: #f4dbad;
-    font-size: 29px;
-    font-weight: 700;
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: clamp(20px, 7vh, 70px) 16px 32px; }
+  main {
+    max-width: 652px;
+    margin: 0 auto;
+    padding: clamp(17px, 4.5vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--base);
   }
-  table { margin-top: 10px; border-width: 0; border-collapse: collapse; }
-  th, td { padding: 12px 15px; }
-  th {
-    background-color: #172132;
-    color: #aab9ce;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  td {
-    background-color: #222f44;
-    color: #f1e9da;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 0 17px;
+    border-bottom: 1px solid var(--line);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
   }
-  tbody td { border-bottom: 1px solid #354259; }
-  .number {
-    color: #efcca0;
-    font-family: Consolas, "Courier New", monospace;
-    font-weight: 400;
+  .brand svg { width: 22px; height: 22px; color: var(--accent); }
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 96px; }
+  h1 { margin: 0; font-size: clamp(22px, 5.5vw, 33px); line-height: 1.25; letter-spacing: -.025em; }
+  .battery { width: clamp(74px, 24vw, 156px); height: auto; flex: none; }
+  .supporters {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  table, thead, tbody { display: block; width: 100%; }
+  tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(min-content,auto);
+    column-gap: 10px;
+    align-items: center;
+    padding-inline: clamp(12px, 3vw, 17px);
+  }
+  thead tr { min-height: 40px; }
+  tbody tr {
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+    min-height: 61px;
+    padding-block: 9px;
+    border-top: 1px solid var(--line);
+  }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  th[align="right"], td.score { text-align: right; }
+  tbody td:first-child {
+    grid-area: 1 / 1;
+    align-self: end;
+    position: relative;
+    padding-left: 46px;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  tbody td:first-child[data-avatar]::before {
+    content: attr(data-avatar);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: #233629;
+    color: var(--positive);
+    font-size: 15px;
+  }
+  td.number {
+    grid-area: 2 / 1;
+    align-self: start;
+    padding-left: 46px;
+    color: var(--muted);
+    font: 13px/1.25 Consolas, monospace;
+  }
+  td.number::before { content: "QQ  "; white-space: pre; }
+  td.number[hidden] { display: none; }
+  tbody td:first-child:has(.qq) { grid-row: 1 / 3; align-self: center; }
+  .qq { display: block; margin-top: 2px; color: var(--muted); font: 13px/1.25 Consolas, monospace; white-space: pre; }
+  td.score {
+    grid-area: 1 / 2 / 3 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    color: var(--positive);
+    font-size: clamp(20px, 5vw, 25px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  @media (min-width: 0px) {
-    :root { color-scheme: dark; background: #101725; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      box-sizing: border-box;
-      padding: clamp(28px, 9vh, 112px) 20px 28px;
-      background:
-        radial-gradient(ellipse at 50% 0%, #3d302c 0%, transparent 45%),
-        radial-gradient(ellipse at 28% 74%, #1c2b43 0%, transparent 60%),
-        #101725;
-    }
-    .sheet {
-      position: relative;
-      box-sizing: border-box;
-      width: min(100%, 620px);
-      margin: auto;
-      padding: clamp(20px, 5vw, 42px);
-      border: 1px solid #3c4351;
-      border-radius: 24px;
-      background: linear-gradient(150deg, #202a3b, #151e2e 70%);
-      box-shadow: 0 26px 72px #070b13a8, inset 0 1px #ffffff09;
-    }
-    .sheet::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #e1ba7a, transparent);
-    }
-    h1 {
-      position: relative;
-      margin: 0 0 39px;
-      padding: 0 0 20px;
-      font-size: clamp(27px, 6vw, 40px);
-      letter-spacing: .06em;
-      color: #f8e7c9;
-    }
-    h1::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 1px;
-      width: 42px;
-      height: 2px;
-      border-radius: 2px;
-      background: #d7aa6b;
-    }
-    table {
-      margin-top: 0;
-      border: 1px solid #39465c;
-      border-spacing: 0;
-      border-radius: 13px;
-      overflow: hidden;
-      font-variant-numeric: tabular-nums;
-    }
-    th, td { padding: 0 clamp(12px, 3.2vw, 22px); }
-    th { height: 37px; letter-spacing: .09em; }
-    td { height: 51px; background-color: #202c40; }
-    tbody tr + tr td { border-top: 1px solid #354259; }
-    tbody tr:nth-child(even) td { background-color: #1c283b; }
-    tbody td { border-bottom: 0; }
-    .number { letter-spacing: .035em; }
+  .star {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    font-size: 0;
+    background: var(--accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.7 1 3 8h4l-.8 7L13 6.6H8.7z' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
-  .score { color: #f9dda4; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .star { color: #e0b56f; font-family: "Segoe UI Symbol", sans-serif; font-size: 11px; }
-  @media (max-width: 440px) { th, td { padding-left: 8px; padding-right: 8px; } }
+  @media (max-width: 390px) {
+    body { padding-inline: 10px; }
+    main { padding-inline: 14px; }
+    tbody td:first-child, td.number { padding-left: 37px; }
+    tbody td:first-child[data-avatar]::before { width: 29px; height: 29px; }
+  }
 </style>
 </head>
 <body>
-<div class="sheet">
-  <h1>赞助名单</h1>
-  <table width="100%" border="0" cellspacing="0" cellpadding="12">
-    <thead>
-      <tr><th scope="col" align="left" width="46%">昵称</th><th scope="col" align="right">QQ</th><th scope="col" align="right">&#26143;&#26631;</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>朦胧烟雨</td><td class="number" align="right">265****276</td><td class="score" align="right">300 <span class="star">&#9733;</span></td></tr>
-        <tr><td>夏天</td><td class="number" align="right">182****65</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>./ht</td><td class="number" align="right">438****85</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>biu</td><td class="number" align="right">350****640</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>孤独</td><td class="number" align="right">361****712</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>小兄弟</td><td class="number" align="right">260****954</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>生鱼片</td><td class="number" align="right">272****546</td><td class="score" align="right">100 <span class="star">&#9733;</span></td></tr>
-        <tr><td>恐怖</td><td class="number" align="right">293****178</td><td class="score" align="right">66 <span class="star">&#9733;</span></td></tr>
-        <tr><td>羊</td><td class="number" align="right">326****919</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
-        <tr><td>debu</td><td class="number" align="right">248****031</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
-        <tr><td>幻星</td><td class="number" align="right">174****111</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
-        <tr><td>雷欧奥特曼</td><td class="number" align="right">294****551</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
-        <tr><td>夏天</td><td class="number" align="right">309****72</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
-    </tbody>
-  </table>
-</div>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg>
+    BossPractice
+  </div>
+  <header class="hero">
+    <h1 id="boardTitle">训练营支持榜</h1>
+    <svg class="battery" viewBox="0 0 156 64" fill="none" aria-hidden="true">
+      <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2b4035"/></pattern></defs>
+      <rect width="156" height="64" rx="12" fill="url(#dots)"/>
+      <rect x="42" y="17" width="65" height="30" rx="6" fill="#13251a" stroke="#48d37b" stroke-width="1.5"/>
+      <rect x="110" y="26" width="4" height="12" rx="1" fill="#48d37b"/>
+      <rect x="48" y="22.5" width="10" height="19" rx="2" fill="#2e7046"/>
+      <rect x="61" y="22.5" width="10" height="19" rx="2" fill="#379759"/>
+      <rect x="74" y="22.5" width="10" height="19" rx="2" fill="#43bc70"/>
+      <path d="m95 23-7 10h5l-1 8 8-11h-5z" stroke="#9eeaaf" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+  </header>
+  <div class="supporters">
+    <table role="table" aria-labelledby="boardTitle">
+      <thead><tr><th scope="col" align="left">支持者</th><th scope="col" align="right">续航值</th></tr></thead>
+      <tbody>
+        <tr><td>朦胧烟雨</td><td class="number" align="right">265****276</td><td class="score" align="right">30 <span class="star">&#9733;</span></td></tr>
+        <tr><td>夏天</td><td class="number" align="right">182****65</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>./ht</td><td class="number" align="right">438****85</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>biu</td><td class="number" align="right">350****640</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>孤独</td><td class="number" align="right">361****712</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>小兄弟</td><td class="number" align="right">260****954</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>生鱼片</td><td class="number" align="right">272****546</td><td class="score" align="right">10 <span class="star">&#9733;</span></td></tr>
+        <tr><td>恐怖</td><td class="number" align="right">293****178</td><td class="score" align="right">6.6 <span class="star">&#9733;</span></td></tr>
+        <tr><td>羊</td><td class="number" align="right">326****919</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
+        <tr><td>debu</td><td class="number" align="right">248****031</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
+        <tr><td>幻星</td><td class="number" align="right">174****111</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
+        <tr><td>雷欧奥特曼</td><td class="number" align="right">294****551</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
+        <tr><td>夏天</td><td class="number" align="right">309****72</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<script>
+  const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('zh-CN', { granularity: 'grapheme' }) : null;
+  for (const name of document.querySelectorAll('tbody td:first-child')) {
+    const nickname = name.textContent.trim();
+    const initial = segmenter ? segmenter.segment(nickname)[Symbol.iterator]().next().value?.segment : [...nickname][0];
+    if (initial) name.dataset.avatar = initial;
+    const row = name.closest('tr');
+    const masked = row.querySelector('.number');
+    if (masked) {
+      const qq = document.createElement('span');
+      qq.className = 'qq';
+      qq.textContent = 'QQ  ' + masked.textContent;
+      name.append(qq);
+      masked.hidden = true;
+    }
+    row.querySelector('.star')?.setAttribute('aria-hidden', 'true');
+  }
+</script>
 </body>
 </html>
