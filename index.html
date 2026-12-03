@@ -7,152 +7,180 @@
 <style>
   :root {
     color-scheme: dark;
-    --base: #101010;
-    --surface: #191919;
-    --border: #353535;
-    --line: #2d2d2d;
-    --text: #ebebeb;
-    --muted: #b5b5b5;
-    --accent: #48d37b;
-    --positive: #9eeaaf;
-    background: #090909;
+    --page: #0d1512;
+    --surface: #16211c;
+    --stripe: #192620;
+    --header: #203029;
+    --line: #2c3d34;
+    --text: #edf3ed;
+    --muted: #abbfb2;
+    --accent: #adecbd;
+    background: radial-gradient(ellipse at 50% 0%, #17251e 0%, var(--page) 52rem);
     color: var(--text);
-    font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    font: 16px/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; padding: clamp(20px, 7vh, 70px) 16px 32px; }
+  body { margin: 0; }
   main {
-    max-width: 652px;
-    margin: 0 auto;
-    padding: clamp(17px, 4.5vw, 28px);
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    background: var(--base);
+    width: min(54rem, calc(100% - 3rem));
+    margin: clamp(24px, 5vw, 64px) auto 56px;
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 4.5vw, 44px);
+    border: 1px solid #344f40;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #1a2c24 20%, #1d3629);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 44%;
+    background: repeating-radial-gradient(ellipse at 79% 50%, transparent 0 36px, #c5f6d413 37px 38px, transparent 39px 61px);
+    mask-image: linear-gradient(to right, transparent, black);
   }
   .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 0 0 17px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 14px;
     font-weight: 650;
   }
-  .brand svg { width: 22px; height: 22px; color: var(--accent); }
-  .hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 96px; }
-  h1 { margin: 0; font-size: clamp(22px, 5.5vw, 33px); line-height: 1.25; letter-spacing: -.025em; }
-  .battery { width: clamp(74px, 24vw, 156px); height: auto; flex: none; }
+  .brand svg { width: 20px; height: 20px; }
+  h1 {
+    margin: 14px 0 5px;
+    font-size: clamp(28px, 5.4vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .hero p { margin: 0; color: var(--muted); }
+  .battery {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: clamp(48px, 10%, 96px);
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+    width: 136px;
+    height: 62px;
+    padding: 8px;
+    transform: translateY(-50%);
+    border: 2px solid #8ccea58c;
+    border-radius: 13px;
+  }
+  .battery::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: -9px;
+    width: 4px;
+    height: 26px;
+    border-radius: 0 3px 3px 0;
+    background: #8ccea58c;
+  }
+  .battery span {
+    flex: 1;
+    border-radius: 5px;
+    background: linear-gradient(#8ccea5, #5ca679);
+  }
+  .battery span:nth-child(1) { opacity: .35; }
+  .battery span:nth-child(2) { opacity: .55; }
+  .battery span:nth-child(3) { opacity: .8; }
+
   .supporters {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
     background: var(--surface);
   }
-  table, thead, tbody { display: block; width: 100%; }
-  tr {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(min-content,auto);
-    column-gap: 10px;
-    align-items: center;
-    padding-inline: clamp(12px, 3vw, 17px);
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
   }
-  thead tr { min-height: 40px; }
-  tbody tr {
-    grid-template-rows: auto auto;
-    row-gap: 2px;
-    min-height: 61px;
-    padding-block: 9px;
-    border-top: 1px solid var(--line);
-  }
-  th { color: var(--muted); font-weight: 500; font-size: 13px; }
-  th[align="right"], td.score { text-align: right; }
-  tbody td:first-child {
-    grid-area: 1 / 1;
-    align-self: end;
-    position: relative;
-    padding-left: 46px;
-    font-size: 17px;
-    line-height: 1.25;
-    font-weight: 650;
-    overflow-wrap: anywhere;
-  }
-  tbody td:first-child[data-avatar]::before {
-    content: attr(data-avatar);
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 7px;
-    background: #233629;
-    color: var(--positive);
-    font-size: 15px;
-  }
-  td.number {
-    grid-area: 2 / 1;
-    align-self: start;
-    padding-left: 46px;
+  .qq-column, .amount-column { width: 25%; }
+  th, td { padding: 13px clamp(12px, 3vw, 26px); }
+  th {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--header);
     color: var(--muted);
-    font: 13px/1.25 Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
   }
-  td.number::before { content: "QQ  "; white-space: pre; }
-  td.number[hidden] { display: none; }
-  tbody td:first-child:has(.qq) { grid-row: 1 / 3; align-self: center; }
-  .qq { display: block; margin-top: 2px; color: var(--muted); font: 13px/1.25 Consolas, monospace; white-space: pre; }
+  th:first-child { border-start-start-radius: 13px; }
+  th:last-child { border-start-end-radius: 13px; }
+  th:last-child, td.score { text-align: right; }
+  .unit { margin-inline-start: .35em; font-weight: 400; }
+  td { overflow-wrap: anywhere; }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  tbody tr:nth-child(even) td { background: var(--stripe); }
+  tbody tr:last-child td:first-child { border-end-start-radius: 13px; }
+  tbody tr:last-child td:last-child { border-end-end-radius: 13px; }
+  td:first-child { font-weight: 600; }
+  td.number {
+    color: var(--muted);
+    font: 14px/1.5 Consolas, "SFMono-Regular", monospace;
+    text-align: left;
+  }
   td.score {
-    grid-area: 1 / 2 / 3 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    color: var(--positive);
-    font-size: clamp(20px, 5vw, 25px);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 650;
+    font-variant-numeric: lining-nums tabular-nums;
   }
-  .star {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    font-size: 0;
-    background: var(--accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.7 1 3 8h4l-.8 7L13 6.6H8.7z' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  .star { display: none; }
+
+  @media (max-width: 600px) {
+    main { width: calc(100% - 24px); margin-bottom: 32px; }
+    .hero { padding: 22px 18px; border-radius: 16px; }
+    .hero p { font-size: 14px; }
+    .battery { right: 22px; width: 62px; height: 30px; padding: 4px; gap: 3px; border-radius: 7px; }
+    .battery::after { top: 6px; right: -6px; width: 3px; height: 14px; }
+    .battery span { border-radius: 2px; }
+    .supporters { margin-top: 14px; }
+    .qq-column { width: 32%; }
+    .amount-column { width: 28%; }
+    th, td { padding: 11px 10px; }
+    th { font-size: 12px; }
+    td:first-child { font-size: 15px; }
+    td.number { font-size: 12px; }
+    td.score { font-size: 16px; }
   }
-  @media (max-width: 390px) {
-    body { padding-inline: 10px; }
-    main { padding-inline: 14px; }
-    tbody td:first-child, td.number { padding-left: 37px; }
-    tbody td:first-child[data-avatar]::before { width: 29px; height: 29px; }
+  @media (max-width: 380px) {
+    .battery { display: none; }
+    .amount-column { width: 30%; }
+    th, td { padding-inline: 8px; }
   }
 </style>
-<meta name="bosspractice-sponsor-revision" content="1796266918596">
+<meta name="bosspractice-sponsor-revision" content="1796268150300">
 </head>
 <body>
 <main>
-  <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg>
-    BossPractice
-  </div>
   <header class="hero">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg>
+      BossPractice
+    </div>
     <h1 id="boardTitle">训练营支持榜</h1>
-    <svg class="battery" viewBox="0 0 156 64" fill="none" aria-hidden="true">
-      <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2b4035"/></pattern></defs>
-      <rect width="156" height="64" rx="12" fill="url(#dots)"/>
-      <rect x="42" y="17" width="65" height="30" rx="6" fill="#13251a" stroke="#48d37b" stroke-width="1.5"/>
-      <rect x="110" y="26" width="4" height="12" rx="1" fill="#48d37b"/>
-      <rect x="48" y="22.5" width="10" height="19" rx="2" fill="#2e7046"/>
-      <rect x="61" y="22.5" width="10" height="19" rx="2" fill="#379759"/>
-      <rect x="74" y="22.5" width="10" height="19" rx="2" fill="#43bc70"/>
-      <path d="m95 23-7 10h5l-1 8 8-11h-5z" stroke="#9eeaaf" stroke-width="1.5" stroke-linejoin="round"/>
-    </svg>
+    <p>感谢你为训练营续航。</p>
+    <div class="battery" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
   <div class="supporters">
-    <table role="table" aria-labelledby="boardTitle">
-      <thead><tr><th scope="col" align="left">支持者</th><th scope="col" align="right">续航值</th></tr></thead>
+    <table aria-labelledby="boardTitle">
+      <colgroup><col><col class="qq-column"><col class="amount-column"></colgroup>
+      <thead>
+        <tr><th scope="col">支持者</th><th scope="col">QQ</th><th scope="col">累计赞助<span class="unit">元</span></th></tr>
+      </thead>
       <tbody>
         <tr><td>朦胧烟雨</td><td class="number" align="right">265****276</td><td class="score" align="right">30 <span class="star">&#9733;</span></td></tr>
         <tr><td>酱紫</td><td class="number" align="right">996****10</td><td class="score" align="right">20 <span class="star">&#9733;</span></td></tr>
@@ -176,23 +204,5 @@
     </table>
   </div>
 </main>
-<script>
-  const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('zh-CN', { granularity: 'grapheme' }) : null;
-  for (const name of document.querySelectorAll('tbody td:first-child')) {
-    const nickname = name.textContent.trim();
-    const initial = segmenter ? segmenter.segment(nickname)[Symbol.iterator]().next().value?.segment : [...nickname][0];
-    if (initial) name.dataset.avatar = initial;
-    const row = name.closest('tr');
-    const masked = row.querySelector('.number');
-    if (masked) {
-      const qq = document.createElement('span');
-      qq.className = 'qq';
-      qq.textContent = 'QQ  ' + masked.textContent;
-      name.append(qq);
-      masked.hidden = true;
-    }
-    row.querySelector('.star')?.setAttribute('aria-hidden', 'true');
-  }
-</script>
 </body>
 </html>
