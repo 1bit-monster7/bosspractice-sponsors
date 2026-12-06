@@ -1,187 +1,142 @@
 <!doctype html>
 <html lang="zh-CN" data-sponsor-unit="yuan">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>训练营支持榜 · BossPractice</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bosspractice-sponsor-revision" content="1796572779490">
+  <title>训练营支持榜 · BossPractice</title>
 <style>
   :root {
     color-scheme: dark;
-    --page: #0d1512;
-    --surface: #16211c;
-    --stripe: #192620;
-    --header: #203029;
-    --line: #2c3d34;
-    --text: #edf3ed;
-    --muted: #abbfb2;
-    --accent: #adecbd;
-    background: radial-gradient(ellipse at 50% 0%, #17251e 0%, var(--page) 52rem);
-    color: var(--text);
-    font: 16px/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    font: 100%/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #edf5f1;
+    background: #081117;
   }
-  *, *::before, *::after { box-sizing: border-box; }
+  * { box-sizing: border-box; }
   body { margin: 0; }
-  main {
-    width: min(54rem, calc(100% - 3rem));
-    margin: clamp(24px, 5vw, 64px) auto 56px;
-  }
-  .hero {
+  main { width: min(70rem, calc(100% - 4rem)); margin: auto; padding: 2.9rem 0 4rem; }
+  .brand { display: flex; align-items: center; gap: .48rem; color: #b8edd4; font-size: .9rem; font-weight: 650; }
+  .brand svg { width: 1.2rem; height: 1.2rem; }
+  h1 { margin: .25rem 0 1.3rem; font-size: clamp(2.1rem, 5vw, 3.35rem); line-height: 1.25; letter-spacing: .01em; }
+  .stage {
     position: relative;
-    isolation: isolate;
     overflow: hidden;
-    padding: clamp(24px, 4.5vw, 44px);
-    border: 1px solid #344f40;
-    border-radius: 20px;
-    background: linear-gradient(110deg, #1a2c24 20%, #1d3629);
+    isolation: isolate;
+    border: 1px solid #a1cdcb70;
+    border-radius: 1.4rem;
+    background: #0c191f;
+    box-shadow: 0 10px 48px #0007, 0 0 35px -20px #56b48b70;
   }
-  .hero::after {
-    content: "";
+  .stage[hidden] { display: none; }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 1120 / 510; visibility: hidden; }
+  .stage.ready canvas { visibility: visible; }
+  .playback {
     position: absolute;
-    z-index: -1;
-    inset: 0 0 0 44%;
-    background: repeating-radial-gradient(ellipse at 79% 50%, transparent 0 36px, #c5f6d413 37px 38px, transparent 39px 61px);
-    mask-image: linear-gradient(to right, transparent, black);
+    bottom: 1rem;
+    left: 1rem;
+    min-width: 6.5rem;
+    min-height: 2.75rem;
+    padding: .45rem .85rem;
+    border: 1px solid #b5dad26a;
+    border-radius: 999px;
+    background: #0b161bea;
+    color: #ddf0e9;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
   }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 650;
-  }
-  .brand svg { width: 20px; height: 20px; }
-  h1 {
-    margin: 14px 0 5px;
-    font-size: clamp(28px, 5.4vw, 46px);
-    line-height: 1.2;
-    letter-spacing: -.02em;
-  }
-  .hero p { margin: 0; color: var(--muted); }
-  .battery {
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    right: clamp(48px, 10%, 96px);
+  .playback:hover { background: #203933; }
+  .playback:focus-visible, .roster-toggle:focus-visible { outline: 2px solid #afefd5; outline-offset: 3px; }
+  .roster { margin-top: 1rem; }
+  .roster-toggle {
     display: flex;
-    align-items: stretch;
-    gap: 7px;
-    width: 136px;
-    height: 62px;
-    padding: 8px;
-    transform: translateY(-50%);
-    border: 2px solid #8ccea58c;
-    border-radius: 13px;
+    width: fit-content;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: .7rem;
+    list-style: none;
+    padding: .55rem .95rem;
+    border: 1px solid #9bddbc72;
+    border-radius: .8rem;
+    background: #162d2a;
+    color: #e7f6ec;
+    font-size: .95rem;
+    font-weight: 620;
+    cursor: pointer;
   }
-  .battery::after {
-    content: "";
-    position: absolute;
-    top: 16px;
-    right: -9px;
-    width: 4px;
-    height: 26px;
-    border-radius: 0 3px 3px 0;
-    background: #8ccea58c;
-  }
-  .battery span {
-    flex: 1;
-    border-radius: 5px;
-    background: linear-gradient(#8ccea5, #5ca679);
-  }
-  .battery span:nth-child(1) { opacity: .35; }
-  .battery span:nth-child(2) { opacity: .55; }
-  .battery span:nth-child(3) { opacity: .8; }
-
-  .supporters {
-    margin-top: 20px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
+  .roster-toggle::-webkit-details-marker { display: none; }
+  .roster-toggle:hover { background: #214238; }
+  .roster-toggle svg { width: .875rem; height: .875rem; color: #b1e9c8; }
+  .roster[open] .roster-toggle svg { transform: rotate(180deg); }
+  .closing-label, .roster[open] .opening-label { display: none; }
+  .roster[open] .closing-label { display: inline; }
+  .board {
+    margin-top: .75rem;
+    border: 1px solid #98c8c448;
+    border-radius: 1.1rem;
+    background: radial-gradient(ellipse at 82% 0, #1c3934, transparent 34rem), #101d24;
+    box-shadow: inset 0 1px 0 #e4faee18;
   }
   table {
     width: 100%;
-    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
-  }
-  .qq-column, .amount-column { width: 25%; }
-  th, td { padding: 13px clamp(12px, 3vw, 26px); }
-  th {
-    position: sticky;
-    z-index: 1;
-    top: 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--header);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
+    table-layout: fixed;
     text-align: left;
   }
-  th:first-child { border-start-start-radius: 13px; }
-  th:last-child { border-start-end-radius: 13px; }
-  th:last-child, td.score { text-align: right; }
-  .unit { margin-inline-start: .35em; font-weight: 400; }
-  td { overflow-wrap: anywhere; }
-  tbody tr + tr td { border-top: 1px solid var(--line); }
-  tbody tr:nth-child(even) td { background: var(--stripe); }
-  tbody tr:last-child td:first-child { border-end-start-radius: 13px; }
-  tbody tr:last-child td:last-child { border-end-end-radius: 13px; }
-  td:first-child { font-weight: 600; }
-  td.number {
-    color: var(--muted);
-    font: 14px/1.5 Consolas, "SFMono-Regular", monospace;
-    text-align: left;
-  }
-  td.score {
-    color: var(--accent);
-    font-size: 18px;
-    font-weight: 650;
-    font-variant-numeric: lining-nums tabular-nums;
-  }
-  .star { display: none; }
-
-  @media (max-width: 600px) {
-    main { width: calc(100% - 24px); margin-bottom: 32px; }
-    .hero { padding: 22px 18px; border-radius: 16px; }
-    .hero p { font-size: 14px; }
-    .battery { right: 22px; width: 62px; height: 30px; padding: 4px; gap: 3px; border-radius: 7px; }
-    .battery::after { top: 6px; right: -6px; width: 3px; height: 14px; }
-    .battery span { border-radius: 2px; }
-    .supporters { margin-top: 14px; }
-    .qq-column { width: 32%; }
-    .amount-column { width: 28%; }
-    th, td { padding: 11px 10px; }
-    th { font-size: 12px; }
-    td:first-child { font-size: 15px; }
-    td.number { font-size: 12px; }
-    td.score { font-size: 16px; }
-  }
-  @media (max-width: 380px) {
-    .battery { display: none; }
-    .amount-column { width: 30%; }
-    th, td { padding-inline: 8px; }
-  }
+  .contact-col { width: 36%; }
+  .amount-col { width: 25%; }
+  th, td { padding: .75rem 1.4rem; overflow-wrap: anywhere; }
+  thead th { position: sticky; top: 0; background: #162a30; color: #dbebe7; font-size: .9rem; }
+  thead th:first-child { border-start-start-radius: 1rem; }
+  thead th:last-child { border-start-end-radius: 1rem; }
+  tbody tr > * { border-top: 1px solid #c4dcd524; }
   tbody[data-sponsor-all] + tbody { display: none; }
+  tbody td:first-child { font-weight: 600; }
+  .number, .contact-inline { color: #b5cecd; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .contact-inline { display: none; font-weight: 400; }
+  .score, .amount-heading, .contact-heading { text-align: right; }
+  .score { font-size: 1.12rem; color: #aef1cd; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .star { display: none; }
+  .score::after { content: " 元"; margin-left: .25rem; color: #b5cecd; font-size: .8rem; font-weight: 500; }
+  @media (max-width: 720px) {
+    main { width: calc(100% - 1.5rem); padding-top: 1.3rem; }
+    h1 { margin-bottom: .9rem; }
+    .stage { border-radius: 1.1rem; }
+    canvas { aspect-ratio: 390 / 560; }
+    .playback { bottom: .65rem; left: .65rem; }
+    .compact-roster :is(.contact-col, .contact-heading, .number) { display: none; }
+    .compact-roster .contact-inline { display: block; }
+    .amount-col { width: 37%; }
+    th, td { padding: .65rem .9rem; }
+    .score { font-size: 1rem; white-space: nowrap; }
+  }
+  @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+    .board { background: #122329; border-color: #8eada9; }
+    .stage { border-color: #8eada9; }
+  }
 </style>
-<meta name="bosspractice-sponsor-revision" content="1796569954984">
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg>
-      BossPractice
-    </div>
-    <h1 id="boardTitle">训练营支持榜</h1>
-    <p>感谢你为训练营续航。</p>
-    <div class="battery" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg> BossPractice</div>
+    <h1 id="board-title">训练营支持榜</h1>
   </header>
-  <div class="supporters">
-    <table aria-labelledby="boardTitle">
-      <colgroup><col><col class="qq-column"><col class="amount-column"></colgroup>
-      <thead>
-        <tr><th scope="col">支持者</th><th scope="col">QQ / 微信</th><th scope="col">累计赞助<span class="unit">元</span></th></tr>
-      </thead>
+  <section class="stage" aria-label="训练营补给回放" hidden>
+    <canvas id="energy-stage" role="img" aria-label="补给回放。每份能量带着支持者的昵称、公开联系方式和金额飞向骑士。骑士从虚弱坐姿逐渐恢复，满血时起身。可在下方展开完整名单。"></canvas>
+    <button class="playback" type="button" hidden>暂停回放</button>
+  </section>
+  <details class="roster">
+    <summary class="roster-toggle">
+      <span class="opening-label">查看全部赞助名单</span>
+      <span class="closing-label">收起赞助名单</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+    </summary>
+    <div class="board">
+    <table aria-labelledby="board-title">
+      <colgroup><col><col class="contact-col"><col class="amount-col"></colgroup>
+      <thead><tr><th scope="col">支持者</th><th scope="col" class="contact-heading">QQ / 微信</th><th scope="col" class="amount-heading">累计赞助</th></tr></thead>
       <tbody data-sponsor-all>
         <tr><td>栋</td><td class="number" align="right">495****09</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
         <tr><td>鬨絲</td><td class="number" align="right">181****614</td><td class="score" align="right">38.88 <span class="star">&#9733;</span></td></tr>
@@ -264,7 +219,9 @@
         <tr><td>夏天</td><td class="number" align="right">309****72</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
       </tbody>
     </table>
-  </div>
+    </div>
+  </details>
 </main>
+<script defer src="supply-replay-v1.js"></script>
 </body>
 </html>
