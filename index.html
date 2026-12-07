@@ -14,7 +14,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; }
-  main { width: min(70rem, calc(100% - 4rem)); margin: auto; padding: 2.9rem 0 4rem; }
+  main { width: min(96rem, calc(100% - 4rem)); margin: auto; padding: 2.9rem 0 4rem; }
   .brand { display: flex; align-items: center; gap: .48rem; color: #b8edd4; font-size: .9rem; font-weight: 650; }
   .brand svg { width: 1.2rem; height: 1.2rem; }
   h1 { margin: .25rem 0 1.3rem; font-size: clamp(2.1rem, 5vw, 3.35rem); line-height: 1.25; letter-spacing: .01em; }
@@ -228,6 +228,9 @@
   const replayScript = document.createElement("script");
   replayScript.src = "supply-replay-v2.js";
   document.head.append(replayScript);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sponsor-cache-v1.js").catch(() => {});
+  }
 </script>
 </body>
 </html>
