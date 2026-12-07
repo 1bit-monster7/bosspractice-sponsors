@@ -1,142 +1,187 @@
 <!doctype html>
-<html lang="zh-CN" data-sponsor-unit="yuan">
+<html lang="zh-CN" data-sponsor-unit="yuan" data-sponsor-layout="cinematic">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="bosspractice-sponsor-revision" content="1796618137523">
-  <title>训练营支持榜 · BossPractice</title>
+<meta charset="utf-8">
+  <meta name="bosspractice-sponsor-revision" content="1796618199098">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练营支持榜 · BossPractice</title>
 <style>
-  :root {
-    color-scheme: dark;
-    font: 100%/1.5 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
-    color: #edf5f1;
-    background: #081117;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  main { width: min(96rem, calc(100% - 4rem)); margin: auto; padding: 2.9rem 0 4rem; }
-  .brand { display: flex; align-items: center; gap: .48rem; color: #b8edd4; font-size: .9rem; font-weight: 650; }
-  .brand svg { width: 1.2rem; height: 1.2rem; }
-  h1 { margin: .25rem 0 1.3rem; font-size: clamp(2.1rem, 5vw, 3.35rem); line-height: 1.25; letter-spacing: .01em; }
-  .stage {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border: 1px solid #a1cdcb70;
-    border-radius: 1.4rem;
-    background: #0c191f;
-    box-shadow: 0 10px 48px #0007, 0 0 35px -20px #56b48b70;
-  }
-  .stage[hidden] { display: none; }
-  canvas { display: block; width: 100%; height: auto; aspect-ratio: 1120 / 510; visibility: hidden; }
-  .stage.ready canvas { visibility: visible; }
-  .playback {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    min-width: 6.5rem;
-    min-height: 2.75rem;
-    padding: .45rem .85rem;
-    border: 1px solid #b5dad26a;
-    border-radius: 999px;
-    background: #0b161bea;
-    color: #ddf0e9;
-    font: inherit;
-    font-size: .9rem;
-    cursor: pointer;
-  }
-  .playback:hover { background: #203933; }
-  .playback:focus-visible, .roster-toggle:focus-visible { outline: 2px solid #afefd5; outline-offset: 3px; }
-  .roster { margin-top: 1rem; }
-  .roster-toggle {
-    display: flex;
-    width: fit-content;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: .7rem;
-    list-style: none;
-    padding: .55rem .95rem;
-    border: 1px solid #9bddbc72;
-    border-radius: .8rem;
-    background: #162d2a;
-    color: #e7f6ec;
-    font-size: .95rem;
-    font-weight: 620;
-    cursor: pointer;
-  }
-  .roster-toggle::-webkit-details-marker { display: none; }
-  .roster-toggle:hover { background: #214238; }
-  .roster-toggle svg { width: .875rem; height: .875rem; color: #b1e9c8; }
-  .roster[open] .roster-toggle svg { transform: rotate(180deg); }
-  .closing-label, .roster[open] .opening-label { display: none; }
-  .roster[open] .closing-label { display: inline; }
-  .board {
-    margin-top: .75rem;
-    border: 1px solid #98c8c448;
-    border-radius: 1.1rem;
-    background: radial-gradient(ellipse at 82% 0, #1c3934, transparent 34rem), #101d24;
-    box-shadow: inset 0 1px 0 #e4faee18;
-  }
-  table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    table-layout: fixed;
-    text-align: left;
-  }
-  .contact-col { width: 36%; }
-  .amount-col { width: 25%; }
-  th, td { padding: .75rem 1.4rem; overflow-wrap: anywhere; }
-  thead th { position: sticky; top: 0; background: #162a30; color: #dbebe7; font-size: .9rem; }
-  thead th:first-child { border-start-start-radius: 1rem; }
-  thead th:last-child { border-start-end-radius: 1rem; }
-  tbody tr > * { border-top: 1px solid #c4dcd524; }
+:root {
+  color-scheme: dark;
+  font: 16px/1.45 "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: #f7f5ef;
+  background: #080a12;
+  --edge: clamp(30px, 4.1vw, 84px);
+  --panel: clamp(318px, 23.25vw, 438px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; }
+button:focus-visible { outline: 2px solid #fae0a7; outline-offset: 4px; }
+.shell { position: relative; isolation: isolate; width: 100%; height: max(740px, 100svh); }
+.stage { position:absolute; inset:0; overflow:hidden; z-index: -1; background:#0c1020; }
+#energy-stage { display:block; width:100%; height:100%; }
+.shell::after {
+  content:""; width:100%; position:absolute; inset:auto 0 0; height:17%;
+  background:linear-gradient(transparent, #07091281);
+  pointer-events:none; z-index:-1;
+}
+.page-head {
+  position:absolute; z-index:1; left:var(--edge); top:clamp(38px,6.5vh,80px);
+}
+.brand {
+  display:flex; width:fit-content; align-items:center; gap:.66rem;
+  color:#f1d5a5; font-size:.88rem; font-weight:680; letter-spacing:.085em;
+}
+.brand-symbol {
+  width:1.05rem; height:1.05rem; border:1px solid #d8b47b; border-radius:4px;
+  rotate:45deg; display:grid; place-items:center;
+}
+.brand-symbol::after { content:""; width:5px; height:5px; border:1px solid #eed6a5; border-radius:1px; }
+h1 {
+  margin:.65rem 0 0; font-size:clamp(62px,6.35vw,122px); font-weight:820; line-height:.99;
+  letter-spacing:.005em; color:#fff7e9; text-shadow:0 .09em .44em #040610;
+}
+h1 span { display:block; }
+h1 span:last-child {
+  color:#f6d69a; margin-top:.06em;
+  background:linear-gradient(115deg,#fff0d2 8%,#f4cd83 70%,#d89e5c);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+h1::after {
+  content:""; display:block; width:72px; height:2px; margin-top:.28em;
+  background:linear-gradient(90deg,#e6b96e,transparent);
+}
+.control {
+  display:flex; align-items:center; justify-content:center; gap:.62rem; min-height:44px;
+  color:#ebedf5; padding:0 1.02rem; cursor:pointer; background:#161b2be6;
+  border:1px solid #a9b3d745; border-radius:11px; font-weight:640;
+}
+.control:hover:enabled { background:#2b3045; border-color:#e6c18d91; color:#fff; }
+.control:disabled { opacity:.45; cursor:default; }
+.playback {
+  position:absolute; z-index:2; bottom:clamp(39px,7.4vh,74px); left:var(--edge);
+  background:#111525cb; box-shadow:0 5px 24px #03041080;
+}
+.playback-mark { display:block; width:.61rem; height:.72rem; border-inline:2px solid #f6d6a1; }
+.playback[data-action="play"] .playback-mark {
+  height:0; width:0; border:6px solid transparent; border-left:9px solid #f6d6a1; border-right:0;
+}
+.pulse-meter {
+  position:absolute; z-index:1; left:51.1%; bottom:clamp(42px,8.1vh,86px); transform:translateX(-50%);
+  width:clamp(220px,22vw,416px); padding:.72rem .94rem .83rem;
+  border:1px solid #e8c28260; border-radius:12px; background:#101322ed;
+  box-shadow:0 13px 35px #03050ab0, inset 0 1px #ede5e212;
+}
+.meter-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.meter-top span:first-child { color:#e5ddcd; font-size:.87rem; font-weight:620; }
+.meter-value { color:#ffc097; font-size:1.38rem; font-variant-numeric:tabular-nums; font-weight:790; line-height:1; }
+.pulse-meter[data-state="healing"] .meter-value { color:#ffe0a1; }
+.pulse-meter[data-state="full"] .meter-value { color:#abfbeb; }
+.meter-track {
+  display:block; position:relative; overflow:hidden; width:100%; height:12px;
+  border-radius:3px; margin-top:.64rem; background:#302e3f; box-shadow: inset 0 1px 3px #08080a8a;
+}
+.meter-track::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#0f1324 0 10%);
+}
+.meter-fill { display:block; width:100%; height:100%; transform:scaleX(.12); transform-origin:left; background:linear-gradient(90deg,#c75451,#ffae82); }
+.pulse-meter[data-state="healing"] .meter-fill { background:linear-gradient(90deg,#c28452,#ffdb8d); }
+.pulse-meter[data-state="full"] .meter-fill { background:linear-gradient(90deg,#5aada9,#a8f9df); }
+
+.roster {
+  position:absolute; right:var(--edge); top:50%; translate:0 -50%; width:var(--panel);
+  border:1px solid #a4acda55; border-top-color:#e7c9968e; border-radius:19px;
+  background:linear-gradient(145deg,#262438f5,#14192bee 43%,#111625fa);
+  box-shadow:0 24px 80px #04040eb3, inset 0 1px #f6e4bd1c; overflow:hidden;
+}
+.roster-top { padding:1.12rem 1.25rem .7rem; display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+.roster[hidden], .playback[hidden], .pulse-meter[hidden] { display:none; }
   tbody[data-sponsor-all] + tbody { display: none; }
-  tbody td:first-child { font-weight: 600; }
-  .number, .contact-inline { color: #b5cecd; font-size: .85rem; font-variant-numeric: tabular-nums; }
-  .contact-inline { display: none; font-weight: 400; }
-  .score, .amount-heading, .contact-heading { text-align: right; }
-  .score { font-size: 1.12rem; color: #aef1cd; font-variant-numeric: tabular-nums; font-weight: 700; }
-  .star { display: none; }
-  .score::after { content: " 元"; margin-left: .25rem; color: #b5cecd; font-size: .8rem; font-weight: 500; }
-  @media (max-width: 720px) {
-    main { width: calc(100% - 1.5rem); padding-top: 1.3rem; }
-    h1 { margin-bottom: .9rem; }
-    .stage { border-radius: 1.1rem; }
-    canvas { aspect-ratio: 390 / 560; }
-    .playback { bottom: .65rem; left: .65rem; }
-    .compact-roster :is(.contact-col, .contact-heading, .number) { display: none; }
-    .compact-roster .contact-inline { display: block; }
-    .amount-col { width: 37%; }
-    th, td { padding: .65rem .9rem; }
-    .score { font-size: 1rem; white-space: nowrap; }
-  }
-  @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
-    .board { background: #122329; border-color: #8eada9; }
-    .stage { border-color: #8eada9; }
-  }
+.roster-source { max-height:min(72vh,680px); overflow:auto; }
+.roster-source .number { display:table-cell; color:#bdc7dd; font-size:.8rem; padding:0 .12rem; }
+.roster-source th:last-child { width:28%; }
+.roster-source td:first-child { overflow-wrap:anywhere; }
+.roster-title { margin:0; color:#fff4e2; font-size:1.48rem; font-weight:760; letter-spacing:.02em; }
+.roster-count { color:#c2c9de; white-space:nowrap; font-size:.82rem; font-variant-numeric:tabular-nums; }
+.roster table { border-collapse:collapse; table-layout:fixed; width:100%; font-variant-numeric:tabular-nums; }
+.roster tr[hidden] { display:none; }
+.roster th { color:#bfc5da; font-size:.72rem; font-weight:640; letter-spacing:.05em; padding:0 1.25rem .53rem; text-align:left; }
+.roster th:last-child { text-align:right; width:33%; }
+.roster td { border-top:1px solid #b2bad619; padding:.44rem 1.25rem; }
+.roster td:first-child { line-height:1.2; }
+.roster tbody tr:first-child { background:linear-gradient(90deg,#f4c07918,#f4c07906); }
+.roster .star { display:none; }
+.roster .nickname, .roster .contact-inline { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.roster .nickname { font-size:.94rem; font-weight:680; }
+.roster .contact-inline { margin-top:.19rem; color:#bdc7dd; font-size:.74rem; }
+.roster .number { display:none; }
+.roster .score { text-align:right; white-space:nowrap; color:#ffe0a3; font-size:1.12rem; font-weight:760; padding-left:.1rem; }
+.roster .score::after { content:" 元"; color:#dcd1bb; font-size:.68rem; margin-left:.16rem; font-weight:560; }
+.pager { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:.56rem; padding:.64rem 1.25rem; border-top:1px solid #aab0ca28; }
+.pager .control { min-height:36px; padding:0 .55rem; font-size:.83rem; border-radius:8px; }
+.page-number { color:#e0d6c1; font-size:.83rem; font-variant-numeric:tabular-nums; }
+.roster-all { width:calc(100% - 2.5rem); margin:0 1.25rem .94rem; font-size:.86rem; color:#fae0ae; }
+.roster-all .arrow { font-size:1.18rem; line-height:1; }
+dialog {
+  width:min(760px, calc(100% - 70px)); max-height:84vh; padding:0; overflow:auto;
+  border:1px solid #c2b08691; border-radius:17px; color:#eff0f7; background:#161b2b;
+  box-shadow:0 18px 85px #02030bbf;
+}
+dialog::backdrop { background:#050814bd; }
+.all-head {
+  position:sticky; top:0; background:#1b2033; z-index:1; display:flex; align-items:center;
+  justify-content:space-between; gap:1rem; padding:.9rem 1.3rem; border-bottom:1px solid #aab0c538;
+}
+.all-head h2 { margin:0; color:#ffe7bf; font-size:1.26rem; }
+.all-list { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; table-layout:fixed; }
+.all-list :is(td,th) { padding:.67rem 1.3rem; overflow-wrap:anywhere; border-bottom:1px solid #b2bad623; }
+.all-list td:nth-child(2) { color:#c4cde2; font-size:.875rem; }
+.all-list td:last-child { color:#ffe0a3; font-weight:700; text-align:right; }
+.all-list th:last-child { text-align:right; }
+.all-list td:last-child::after { content:" 元"; color:#dcd1bb; font-size:.78rem; }
+@media (max-height: 820px) {
+  .roster td { padding-block:.34rem; }
+  .roster-top { padding-top:.88rem; }
+  .roster-all { margin-bottom:.73rem; }
+}
+@media (max-width: 1250px) {
+  :root { --edge:25px; --panel:301px; }
+  .page-head h1 { font-size:clamp(52px,6.3vw,78px); }
+  .pulse-meter { left:49%; }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .roster, .pulse-meter, .control { background:#141929; border-color:#d0c7bd; }
+}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6l-.7 7-2.4 4.7-4.9 3.9-4.9-3.9L4.7 13 4 6z"/><path d="m8 12.1 2.7 2.7L16 9.4"/></svg> BossPractice</div>
-    <h1 id="board-title">训练营支持榜</h1>
+<main class="shell">
+  <div class="stage" aria-hidden="true"><canvas id="energy-stage"></canvas></div>
+  <header class="page-head">
+    <div class="brand"><span class="brand-symbol" aria-hidden="true"></span>BossPractice</div>
+    <h1><span>训练营</span><span>支持榜</span></h1>
   </header>
-  <section class="stage" aria-label="训练营补给回放" hidden>
-    <canvas id="energy-stage" role="img" aria-label="补给回放。每份能量带着支持者的昵称、公开联系方式和金额飞向骑士。骑士从虚弱坐姿逐渐恢复，满血时起身。可在下方展开完整名单。"></canvas>
-    <button class="playback" type="button" hidden>暂停回放</button>
+  <button class="control playback" type="button" data-action="play" hidden><span class="playback-mark" aria-hidden="true"></span><span>播放回放</span></button>
+  <section class="pulse-meter" data-state="weak" aria-label="骑士生命" hidden>
+    <div class="meter-top"><span>骑士生命</span><span class="meter-value">12%</span></div>
+    <div class="meter-track" role="meter" aria-label="骑士生命" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span class="meter-fill"></span></div>
   </section>
-  <details class="roster">
-    <summary class="roster-toggle">
-      <span class="opening-label">查看全部赞助名单</span>
-      <span class="closing-label">收起赞助名单</span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
-    </summary>
-    <div class="board">
-    <table aria-labelledby="board-title">
-      <colgroup><col><col class="contact-col"><col class="amount-col"></colgroup>
-      <thead><tr><th scope="col">支持者</th><th scope="col" class="contact-heading">QQ / 微信</th><th scope="col" class="amount-heading">累计赞助</th></tr></thead>
+  <section class="roster" aria-labelledby="roster-title" hidden>
+    <header class="roster-top"><h2 class="roster-title" id="roster-title">赞助名单</h2><span class="roster-count"></span></header>
+    <table aria-label="赞助名单"><thead><tr><th scope="col">支持者 · QQ / 微信</th><th scope="col">累计赞助</th></tr></thead><tbody class="roster-rows"></tbody></table>
+    <nav class="pager" aria-label="赞助名单分页">
+      <button class="control prev" type="button">上一页</button><span class="page-number" aria-live="polite"></span><button class="control next" type="button">下一页</button>
+    </nav>
+    <button class="control roster-all" type="button">查看全部赞助名单 <span class="arrow" aria-hidden="true">↗</span></button>
+  </section>
+  <dialog aria-labelledby="full-title"><div class="all-head"><h2 id="full-title">全部赞助名单</h2><form method="dialog"><button class="control">关闭</button></form></div>
+    <table class="all-list"><thead><tr><th scope="col">支持者</th><th scope="col">QQ / 微信</th><th scope="col">累计赞助</th></tr></thead><tbody class="all-rows"></tbody></table>
+  </dialog>
+  <section class="roster roster-source" id="published-roster" aria-labelledby="source-title">
+    <header class="roster-top"><h2 class="roster-title" id="source-title">赞助名单</h2></header>
+    <table aria-label="赞助名单"><thead><tr><th scope="col">支持者</th><th scope="col">QQ / 微信</th><th scope="col">累计赞助</th></tr></thead>
       <tbody data-sponsor-all>
         <tr><td>栋</td><td class="number" align="right">495****09</td><td class="score" align="right">50 <span class="star">&#9733;</span></td></tr>
         <tr><td>鬨絲</td><td class="number" align="right">181****614</td><td class="score" align="right">38.88 <span class="star">&#9733;</span></td></tr>
@@ -223,12 +268,11 @@
         <tr><td>夏天</td><td class="number" align="right">309****72</td><td class="score" align="right">5 <span class="star">&#9733;</span></td></tr>
       </tbody>
     </table>
-    </div>
-  </details>
+  </section>
 </main>
 <script>
   const replayScript = document.createElement("script");
-  replayScript.src = "supply-replay-v2.js";
+  replayScript.src = "supply-replay-v3.js";
   document.head.append(replayScript);
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sponsor-cache-v1.js").catch(() => {});
